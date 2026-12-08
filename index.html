@@ -92,7 +92,7 @@
 
         /* Original illustrated map.jpg is the map artwork; level controls sit over its wooden markers. */
         #level-picker-wrap { display:none !important; }
-        .mountain-map-frame { position:relative; width:min(100%,430px,calc(94dvh * .54)); aspect-ratio:968 / 1792; height:auto; max-height:94dvh; min-height:0; overflow:hidden; border-radius:22px; border:1px solid rgba(255,255,255,.4); box-shadow:0 24px 70px rgba(0,0,0,.55); background:#b9d9e8; pointer-events:auto; isolation:isolate; }
+        .mountain-map-frame { position:relative; width:min(100%,430px,calc(94dvh * .45)); aspect-ratio:1080 / 2400; height:auto; max-height:94dvh; min-height:0; overflow:hidden; border-radius:22px; border:1px solid rgba(255,255,255,.4); box-shadow:0 24px 70px rgba(0,0,0,.55); background:#b9d9e8; pointer-events:auto; isolation:isolate; }
         .mountain-map-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; z-index:0; pointer-events:none; display:block; }
         .mountain-map-shade { display:none; }
         #mountain-level-markers { position:absolute !important; inset:0 !important; z-index:30 !important; display:block !important; visibility:visible !important; opacity:1 !important; overflow:visible; pointer-events:auto !important; isolation:isolate; }
@@ -112,7 +112,7 @@
         .mountain-map-bottom { bottom:10px; }
         .mountain-map-top > *, .mountain-map-bottom > * { pointer-events:auto; }
         .mountain-map-bottom .glass-panel { background:rgba(8,25,45,.9); border:1px solid rgba(255,255,255,.28); }
-        @media (max-height:650px) { .mountain-map-frame { width:min(calc(96dvh * .54),350px); max-height:96dvh; } .mountain-map-marker { min-width:32px; min-height:25px; } .mountain-map-top { top:7px; } .mountain-map-bottom { bottom:7px; } }
+        @media (max-height:650px) { .mountain-map-frame { width:min(calc(96dvh * .45),350px); max-height:96dvh; } .mountain-map-marker { min-width:32px; min-height:25px; } .mountain-map-top { top:7px; } .mountain-map-bottom { bottom:7px; } }
         @media (max-width:420px) { .mountain-map-frame { width:min(100%,calc(94dvh * .54)); border-radius:16px; } .mountain-map-marker { min-width:31px; min-height:24px; } .mountain-map-bottom { left:7px; right:7px; } .mountain-map-bottom .glass-panel { padding:9px; gap:7px; } #map-play-btn { padding:9px 11px; font-size:12px; } }
     </style>
 </head>
