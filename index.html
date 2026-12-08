@@ -135,6 +135,18 @@
             content: ''; position: absolute; left: 8px; right: 8px; top: 7px;
             height: 2px; border-radius: 2px; background: rgba(255,238,190,.5);
         }
+
+        .mountain-map-sleigh-marker {
+            position: absolute; z-index: 6; left: 50%; top: 88%;
+            transform: translate(-50%,-115%);
+            font-size: clamp(25px,5vw,38px);
+            line-height: 1;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,.75));
+            pointer-events: none;
+            transition: left 1.65s cubic-bezier(.22,.72,.2,1), top 1.65s cubic-bezier(.22,.72,.2,1);
+            will-change: left,top;
+        }
+        .mountain-map-marker { transition: transform .35s ease, filter .35s ease, box-shadow .35s ease; }
         .mountain-map-marker:active { transform: translate(-50%,-45%) scale(.96); }
         .mountain-map-marker.selected {
             border-color: #fff3a6;
@@ -291,6 +303,7 @@
                 </div>
             </div>
             <div id="mountain-level-markers" class="absolute inset-0"></div>
+            <div id="mountain-map-sleigh-marker" class="mountain-map-sleigh-marker" aria-hidden="true">🛷</div>
             <div class="mountain-map-bottom">
                 <div class="glass-panel rounded-2xl p-3 text-white flex items-center justify-between gap-3">
                     <div class="min-w-0">
@@ -1937,6 +1950,8 @@
         }
 
 
+        let mountainMapTravelFromLevel = null;
+
         const mountainLevelPositions = [
             [50,88],[29,82],[69,76],[45,70],[20,64],
             [58,59],[82,53],[53,47],[27,42],[65,36],
@@ -1971,6 +1986,31 @@
             updateMountainMapInfo();
             const currency = document.getElementById('map-currency');
             if (currency) currency.textContent = String(bells);
+
+            const sleigh = document.getElementById('mountain-map-sleigh-marker');
+            const target = mountainLevelPositions[selectedLevel - 1];
+            if (sleigh && target) {
+                const from = mountainMapTravelFromLevel && mountainLevelPositions[mountainMapTravelFromLevel - 1];
+                if (from && mountainMapTravelFromLevel !== selectedLevel) {
+                    sleigh.style.transition = 'none';
+                    sleigh.style.left = from[0] + '%';
+                    sleigh.style.top = from[1] + '%';
+                    void sleigh.offsetWidth;
+                    sleigh.style.transition = 'left 1.65s cubic-bezier(.22,.72,.2,1), top 1.65s cubic-bezier(.22,.72,.2,1)';
+                    requestAnimationFrame(() => {
+                        sleigh.style.left = target[0] + '%';
+                        sleigh.style.top = target[1] + '%';
+                    });
+                } else {
+                    sleigh.style.transition = 'none';
+                    sleigh.style.left = target[0] + '%';
+                    sleigh.style.top = target[1] + '%';
+                    requestAnimationFrame(() => {
+                        sleigh.style.transition = 'left 1.65s cubic-bezier(.22,.72,.2,1), top 1.65s cubic-bezier(.22,.72,.2,1)';
+                    });
+                }
+                mountainMapTravelFromLevel = null;
+            }
         }
 
         function updateMountainMapInfo() {
@@ -2037,12 +2077,10 @@
             bindAction(document.getElementById('restart-btn'), restartGame);
             bindAction(document.getElementById('pause-btn'), togglePause);
             bindAction(document.getElementById('next-level-btn'), () => {
-                if (selectedLevel < TOTAL_LEVELS) {
-                    selectedLevel++;
-                }
                 gameMode = 'levels';
-                updateModeUI();
-                restartGame();
+                document.getElementById('game-over-screen').classList.add('hidden');
+                document.getElementById('hud').classList.add('hidden');
+                openMountainMap();
             });
 
             window.addEventListener('keydown', (e) => {
@@ -2371,23 +2409,35 @@
             gameState = GAME_STATES.GAMEOVER;
             soundManager.playHeartRestored();
 
-            const bonusBells = selectedLevel * 25;
+            const completedLevel = selectedLevel;
+            const bonusBells = completedLevel * 25;
             bells += bonusBells;
-            if (selectedLevel < TOTAL_LEVELS && unlockedLevel < selectedLevel + 1) {
-                unlockedLevel = selectedLevel + 1;
+            if (completedLevel < TOTAL_LEVELS && unlockedLevel < completedLevel + 1) {
+                unlockedLevel = completedLevel + 1;
+            }
+            if (completedLevel < TOTAL_LEVELS) {
+                mountainMapTravelFromLevel = completedLevel;
+                selectedLevel = completedLevel + 1;
+            } else {
+                mountainMapTravelFromLevel = completedLevel;
             }
             if (score > highScore) highScore = score;
             saveProgress();
 
             document.getElementById('end-icon').textContent = '🎄⭐';
-            document.getElementById('end-title').textContent = `Level ${selectedLevel} Complete!`;
+            document.getElementById('end-title').textContent = `Level ${completedLevel} Complete!`;
             document.getElementById('end-title').className = 'text-3xl sm:text-4xl font-extrabold text-emerald-300 text-glow mb-1';
             document.getElementById('end-subtitle').textContent = `You reached the Star Tree and earned +${bonusBells} bonus bells!`;
             document.getElementById('final-score').innerText = String(score);
             document.getElementById('final-highscore').innerText = String(highScore);
 
             const nextBtn = document.getElementById('next-level-btn');
-            if (nextBtn) nextBtn.classList.toggle('hidden', selectedLevel >= TOTAL_LEVELS);
+            if (nextBtn) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = completedLevel < TOTAL_LEVELS ? '🗺️ Back to Mountain Map' : '🏔️ Return to Mountain Map';
+            }
+            const restartBtn = document.getElementById('restart-btn');
+            if (restartBtn) restartBtn.classList.add('hidden');
             document.getElementById('game-over-screen').classList.remove('hidden');
         }
 
@@ -2407,6 +2457,8 @@
 
             const nextBtn = document.getElementById('next-level-btn');
             if (nextBtn) nextBtn.classList.add('hidden');
+            const restartBtn = document.getElementById('restart-btn');
+            if (restartBtn) restartBtn.classList.remove('hidden');
             document.getElementById('game-over-screen').classList.remove('hidden');
         }
 
