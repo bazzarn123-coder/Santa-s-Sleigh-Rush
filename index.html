@@ -90,25 +90,30 @@
             pointer-events: none !important;
         }
 
-        /* Digitally illustrated mountain level map */
+        /* Original illustrated map.jpg is the map artwork; level controls sit over its wooden markers. */
         #level-picker-wrap { display:none !important; }
-        .mountain-map-frame { position:relative; width:min(100%,680px); height:min(94vh,980px); height:min(94dvh,980px); min-height:540px; overflow:hidden; border-radius:26px; border:1px solid rgba(255,255,255,.4); box-shadow:0 24px 70px rgba(0,0,0,.55); background:linear-gradient(180deg,#65b9e8 0%,#c9e8f5 42%,#eff8fc 68%,#7895a7 100%); pointer-events:auto; isolation:isolate; }
-        .mountain-map-art { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:block; }
-        .mountain-map-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(9,35,65,.22),transparent 22%,rgba(12,37,57,.02) 60%,rgba(8,28,48,.12)); }
+        .mountain-map-frame { position:relative; width:min(100%,430px,calc(94dvh * .54)); aspect-ratio:968 / 1792; height:auto; max-height:94dvh; min-height:0; overflow:hidden; border-radius:22px; border:1px solid rgba(255,255,255,.4); box-shadow:0 24px 70px rgba(0,0,0,.55); background:#b9d9e8; pointer-events:auto; isolation:isolate; }
+        .mountain-map-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; z-index:0; pointer-events:none; display:block; }
+        .mountain-map-shade { display:none; }
         #mountain-level-markers { position:absolute !important; inset:0 !important; z-index:30 !important; display:block !important; visibility:visible !important; opacity:1 !important; overflow:visible; pointer-events:auto !important; isolation:isolate; }
-        .mountain-map-marker { position:absolute !important; display:flex !important; visibility:visible !important; opacity:1 !important; transform:translate(-50%,-50%); width:clamp(42px,7vw,58px); height:clamp(42px,7vw,58px); padding:0; border-radius:12px 12px 10px 10px; border:3px solid #f8dfa5; background:linear-gradient(145deg,#e3a65c 0%,#a75c2c 45%,#60351f 100%); color:#fffdf1; font:900 clamp(15px,2.8vw,20px)/1 'Fredoka','Inter',sans-serif; text-shadow:0 2px 3px #392012,0 0 5px #392012; box-shadow:0 6px 0 #452817,0 10px 16px rgba(0,0,0,.48),inset 0 2px 4px rgba(255,255,255,.42); align-items:center; justify-content:center; cursor:pointer; z-index:30 !important; pointer-events:auto !important; transition:transform .35s ease,filter .35s ease,box-shadow .35s ease; }
-        .mountain-map-marker::after { content:''; position:absolute; left:8px; right:8px; top:7px; height:2px; border-radius:2px; background:rgba(255,238,190,.5); }
-        .mountain-map-marker:active { transform:translate(-50%,-50%) scale(.96); }
-        .mountain-map-marker.selected { border-color:#fff3a6; background:linear-gradient(145deg,#eab308,#a16207 75%,#713f12); box-shadow:0 5px 0 #713f12,0 0 0 4px rgba(255,226,100,.35),0 10px 22px rgba(0,0,0,.45); transform:translate(-50%,-50%) scale(1.12); z-index:4; }
-        .mountain-map-marker.locked { opacity:1 !important; filter:grayscale(.45) brightness(.88); cursor:not-allowed; border-color:#9ca3af; background:linear-gradient(145deg,#64748b,#334155); box-shadow:0 5px 0 #1e293b,0 8px 14px rgba(0,0,0,.35); }
-        .mountain-map-sleigh-marker { position:absolute; z-index:35; left:50%; top:76%; transform:translate(-50%,-115%); font-size:clamp(25px,5vw,38px); line-height:1; filter:drop-shadow(0 4px 4px rgba(0,0,0,.75)); pointer-events:none; transition:left 1.65s cubic-bezier(.22,.72,.2,1),top 1.65s cubic-bezier(.22,.72,.2,1); will-change:left,top; }
-        .mountain-map-top,.mountain-map-bottom { position:absolute; left:12px; right:12px; z-index:7; pointer-events:none; }
-        .mountain-map-top { top:12px; }
-        .mountain-map-bottom { bottom:12px; }
+        .mountain-map-marker { position:absolute !important; display:flex !important; visibility:visible !important; opacity:1 !important; transform:translate(-50%,-50%); width:12%; height:4.6%; min-width:40px; min-height:30px; padding:0; border:2px solid transparent; border-radius:50%; background:transparent; color:transparent; font-size:0; text-shadow:none; box-shadow:none; align-items:center; justify-content:center; cursor:pointer; z-index:30 !important; pointer-events:auto !important; transition:transform .25s ease,box-shadow .25s ease; }
+        .mountain-map-marker::after { content:''; position:absolute; inset:0; border-radius:50%; background:transparent; }
+        .mountain-map-marker:active { transform:translate(-50%,-50%) scale(.94); }
+        .mountain-map-marker.selected { border-color:rgba(255,238,151,.95); box-shadow:0 0 0 4px rgba(255,215,80,.42),0 0 20px 7px rgba(255,210,70,.65); transform:translate(-50%,-50%) scale(1.04); z-index:32 !important; }
+        .mountain-map-marker.locked { cursor:not-allowed; }
+        .mountain-map-marker.locked::after { content:'🔒'; inset:auto -5px -5px auto; width:23px; height:23px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.85); border-radius:50%; background:rgba(34,49,64,.9); color:white; font-size:13px; text-shadow:none; box-shadow:0 2px 5px rgba(0,0,0,.5); }
+        .mountain-map-marker.added { width:11%; height:4.5%; min-width:38px; min-height:29px; border:3px solid #f4d49b; border-radius:50%; background:linear-gradient(145deg,#f2c47b 0%,#bd783c 52%,#75401f 100%); color:#fff7e6; font:900 clamp(15px,3.6vw,20px)/1 'Fredoka','Inter',sans-serif; text-shadow:0 2px 3px #593016; box-shadow:0 3px 0 #63371e,0 5px 10px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.45); }
+        .mountain-map-marker.added::after { inset:4px; border:1px solid rgba(255,244,208,.3); background:transparent; }
+        .mountain-map-marker.added.locked { filter:grayscale(.55) brightness(.82); }
+        .mountain-map-marker.added.locked::after { content:'🔒'; inset:auto -5px -5px auto; width:21px; height:21px; border:1px solid white; border-radius:50%; background:rgba(34,49,64,.95); color:white; font-size:12px; }
+        .mountain-map-sleigh-marker { position:absolute; z-index:35; left:50%; top:84%; transform:translate(-50%,-115%); font-size:clamp(25px,5vw,38px); line-height:1; filter:drop-shadow(0 4px 4px rgba(0,0,0,.75)); pointer-events:none; transition:left 1.65s cubic-bezier(.22,.72,.2,1),top 1.65s cubic-bezier(.22,.72,.2,1); will-change:left,top; }
+        .mountain-map-top,.mountain-map-bottom { position:absolute; left:10px; right:10px; z-index:40; pointer-events:none; }
+        .mountain-map-top { top:10px; }
+        .mountain-map-bottom { bottom:10px; }
         .mountain-map-top > *, .mountain-map-bottom > * { pointer-events:auto; }
         .mountain-map-bottom .glass-panel { background:rgba(8,25,45,.9); border:1px solid rgba(255,255,255,.28); }
-        @media (max-height:650px) { .mountain-map-frame { min-height:0; height:96dvh; } .mountain-map-marker { width:34px; height:34px; border-radius:9px; } .mountain-map-top { top:8px; } .mountain-map-bottom { bottom:8px; } }
-        @media (max-width:420px) { .mountain-map-frame { width:100%; border-radius:18px; } .mountain-map-marker { width:36px; height:36px; border-width:2px; } .mountain-map-bottom { left:8px; right:8px; } .mountain-map-bottom .glass-panel { padding:10px; gap:8px; } #map-play-btn { padding:10px 13px; font-size:13px; } }
+        @media (max-height:650px) { .mountain-map-frame { width:min(calc(96dvh * .54),350px); max-height:96dvh; } .mountain-map-marker { min-width:32px; min-height:25px; } .mountain-map-top { top:7px; } .mountain-map-bottom { bottom:7px; } }
+        @media (max-width:420px) { .mountain-map-frame { width:min(100%,calc(94dvh * .54)); border-radius:16px; } .mountain-map-marker { min-width:31px; min-height:24px; } .mountain-map-bottom { left:7px; right:7px; } .mountain-map-bottom .glass-panel { padding:9px; gap:7px; } #map-play-btn { padding:9px 11px; font-size:12px; } }
     </style>
 </head>
 <body class="relative w-screen h-screen m-0 p-0 overflow-hidden bg-[#0b244e]">
@@ -226,54 +231,7 @@
     <!-- Mountain Level Map -->
     <div id="mountain-map-screen" class="screen-overlay hidden safe-padding">
         <div class="mountain-map-frame">
-            <svg class="mountain-map-art" viewBox="0 0 680 980" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
- <linearGradient id="mapSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#347eae"/><stop offset=".38" stop-color="#9bcce5"/><stop offset=".72" stop-color="#e8f5fb"/><stop offset="1" stop-color="#f9fcff"/></linearGradient>
- <linearGradient id="mapIce" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".32" stop-color="#dff1fa"/><stop offset=".7" stop-color="#8eb2c8"/><stop offset="1" stop-color="#456b83"/></linearGradient>
- <linearGradient id="mapShadow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8eaf3"/><stop offset=".45" stop-color="#7599b0"/><stop offset="1" stop-color="#34576d"/></linearGradient>
- <linearGradient id="mapPine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#43846b"/><stop offset=".45" stop-color="#205344"/><stop offset="1" stop-color="#102d32"/></linearGradient>
- <linearGradient id="mapWood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4c47b"/><stop offset=".5" stop-color="#a95f30"/><stop offset="1" stop-color="#59331f"/></linearGradient>
- <linearGradient id="mapPath" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#d7bd91"/></linearGradient>
- <filter id="mapGlow"><feGaussianBlur stdDeviation="18"/></filter>
- <filter id="mapShadowBlur"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<rect width="680" height="980" fill="url(#mapSky)"/>
-<circle cx="545" cy="145" r="75" fill="#fff8d9" opacity=".6" filter="url(#mapGlow)"/><circle cx="545" cy="145" r="43" fill="#fff9e5" opacity=".85"/>
-<g fill="#fff" opacity=".55"><path d="M20 195q30-34 66-5 40-38 83 0 29 30-8 37H38q-34-8-18-32Z"/><path d="M390 250q30-35 68-6 40-39 83 0 29 30-8 37H408q-34-8-18-31Z"/></g>
-<!-- distant alpine ridges -->
-<path d="M0 445 72 332 126 375 225 205 300 335 394 125 492 342 570 225 680 400V980H0Z" fill="#7598ae" opacity=".7"/>
-<path d="m30 414 96-176 52 99 47-132 78 130-78-39-30 46-30-34-36 58-33-31Z" fill="#eff8fc"/>
-<path d="m294 337 100-212 105 226-80-65-29 47-35-47-28 40Z" fill="#f8fdff"/>
-<path d="m500 382 70-157 110 174-74-54-32 38-35-41Z" fill="#eef8fd"/>
-<!-- main dramatic mountain wall -->
-<path d="M0 555 95 365 162 455 280 230 365 405 455 260 565 445 625 350 680 440V980H0Z" fill="url(#mapIce)"/>
-<path d="m95 365 67 90-39-15-28 40-34-38Z" fill="#fff"/><path d="m280 230 85 175-58-42-27 48-34-46-39 51Z" fill="#fff"/>
-<path d="m455 260 110 185-66-44-36 46-35-53-35 38Z" fill="#fff"/><path d="m565 445 60-95 55 90-49-24-28 31Z" fill="#fff"/>
-<path d="M0 555 95 365l-8 122 55-22-32 84 55 27-75 22-90 70Z" fill="#799db3" opacity=".72"/>
-<path d="m280 230 85 175-30-10-15 65-36-34-36 70-19-42-52 65 47-124Z" fill="url(#mapShadow)" opacity=".56"/>
-<path d="m455 260 110 185-47-15-17 55-41-47-34 44-17-48-48 45Z" fill="#6c91a8" opacity=".45"/>
-<!-- rolling snow fields -->
-<path d="M0 530q110-65 212 6t215-6q126-62 253 10v440H0Z" fill="#edf7f8"/>
-<path d="M0 645q118-88 235-8t220-3q112-72 225-8v354H0Z" fill="#d1e5e9"/>
-<path d="M0 760q145-100 270-13t225-12q95-55 185-3v248H0Z" fill="#a6c5d0"/>
-<path d="M0 860q160-90 310-18t370-15v153H0Z" fill="#648b99"/>
-<!-- winding groomed trail -->
-<path d="M340 1000 C455 930 180 895 260 820 S520 750 420 685 S165 650 250 585 S520 535 415 475 S160 430 250 365 S500 315 410 255" fill="none" stroke="#9d7652" stroke-width="43" opacity=".34" stroke-linecap="round"/>
-<path d="M340 1000 C455 930 180 895 260 820 S520 750 420 685 S165 650 250 585 S520 535 415 475 S160 430 250 365 S500 315 410 255" fill="none" stroke="url(#mapPath)" stroke-width="32" stroke-linecap="round"/>
-<path d="M340 1000 C455 930 180 895 260 820 S520 750 420 685 S165 650 250 585 S520 535 415 475 S160 430 250 365 S500 315 410 255" fill="none" stroke="#b8a17e" stroke-width="2" stroke-dasharray="5 13" opacity=".55"/>
-<!-- evergreen forest -->
-<g fill="url(#mapPine)" stroke="#d9edf0" stroke-width="2" stroke-linejoin="round">
-<path d="m18 690 42-96 42 96H78l32 57H10l32-57Z"/><path d="m84 760 35-80 35 80h-20l27 48H77l27-48Z"/><path d="m560 710 43-98 43 98h-25l32 57h-100l32-57Z"/><path d="m615 800 34-78 34 78h-20l26 46h-80l26-46Z"/>
-<path d="m25 890 34-78 34 78H73l26 46H19l26-46Z"/><path d="m540 900 38-87 38 87h-22l28 50h-88l28-50Z"/>
-<path d="m130 510 28-65 28 65h-16l22 39h-68l22-39Z"/><path d="m520 530 31-72 31 72h-18l24 42h-74l24-42Z"/>
-<path d="m40 440 25-58 25 58H75l19 34H36l19-34Z"/><path d="m610 470 26-60 26 60h-15l20 35h-61l20-35Z"/>
-</g>
-<g fill="#f7fdff" opacity=".85"><circle cx="83" cy="593" r="5"/><circle cx="603" cy="610" r="6"/><circle cx="145" cy="690" r="4"/><circle cx="565" cy="780" r="5"/><circle cx="330" cy="510" r="5"/><circle cx="230" cy="830" r="4"/></g>
-<!-- tiny alpine lodge -->
-<g transform="translate(490 820)"><path d="M-33 0 0-27 34 0v35h-67Z" fill="#815033" stroke="#f4dfb8" stroke-width="3"/><path d="M-40 1 0-34 40 1" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="-10" y="12" width="19" height="23" fill="#f4c76f"/><rect x="-27" y="9" width="10" height="11" fill="#bdeaff"/></g>
-<!-- snow glints -->
-<g fill="#fff" opacity=".8"><path d="m190 560 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m470 600 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="m350 300 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g>
-</svg>
+            <img class="mountain-map-art" src="map.jpg" alt="Snowy mountain trail with wooden level markers" />
             <div class="mountain-map-shade"></div>
             <div class="mountain-map-top">
                 <div class="flex items-center justify-between gap-2">
@@ -1935,12 +1893,13 @@
 
         let mountainMapTravelFromLevel = null;
 
-        // Percentage coordinates leave a dedicated safe strip for the bottom controls.
+        // Coordinates are aligned to the wooden level discs in the original map.jpg artwork.
+        // Levels 4, 7 and 13 are added as matching wooden markers where the artwork has gaps.
         const mountainLevelPositions = [
-            [50,76],[30,73],[70,69],[42,65],[20,61],
-            [58,57],[80,53],[50,49],[25,45],[65,41],
-            [84,37],[55,33],[28,29],[68,25],[88,21],
-            [58,17],[34,19],[14,25],[42,33],[72,39]
+            [26.5,84.0],[50.0,81.3],[73.5,78.4],[62.0,75.8],[50.0,73.9],
+            [27.0,71.4],[39.0,68.5],[50.0,65.4],[73.0,62.7],[50.0,58.6],
+            [50.0,53.2],[27.0,56.0],[39.0,50.5],[50.0,46.0],[72.0,50.7],
+            [29.0,42.0],[50.0,39.0],[67.0,35.7],[40.0,32.2],[50.0,26.7]
         ];
 
         function renderMountainMap() {
@@ -1952,7 +1911,7 @@
                 const locked = level > unlockedLevel;
                 const marker = document.createElement('button');
                 marker.type = 'button';
-                marker.className = 'mountain-map-marker' + (locked ? ' locked' : '') + (level === selectedLevel ? ' selected' : '');
+                marker.className = 'mountain-map-marker' + ([4,7,13].includes(level) ? ' added' : '') + (locked ? ' locked' : '') + (level === selectedLevel ? ' selected' : '');
                 marker.style.left = position[0] + '%';
                 marker.style.top = position[1] + '%';
                 marker.textContent = locked ? '🔒' : String(level);
