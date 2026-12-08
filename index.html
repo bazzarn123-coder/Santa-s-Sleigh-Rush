@@ -89,6 +89,78 @@
             display: none !important;
             pointer-events: none !important;
         }
+
+        /* Mountain level map */
+        #level-picker-wrap { display: none !important; }
+        .mountain-map-frame {
+            position: relative;
+            width: min(100%, 680px);
+            height: min(94vh, 980px);
+            min-height: 540px;
+            overflow: hidden;
+            border-radius: 26px;
+            border: 1px solid rgba(255,255,255,.35);
+            box-shadow: 0 24px 70px rgba(0,0,0,.55);
+            background: linear-gradient(180deg,#7dd3fc,#dbeafe 48%,#64748b);
+            pointer-events: auto;
+            isolation: isolate;
+        }
+        .mountain-map-art {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            z-index: -2;
+        }
+        .mountain-map-shade {
+            position: absolute; inset: 0; z-index: -1;
+            background: linear-gradient(180deg,rgba(8,25,52,.30),rgba(8,25,52,.05) 35%,rgba(8,25,52,.22) 72%,rgba(8,25,52,.72));
+            pointer-events: none;
+        }
+        .mountain-map-marker {
+            position: absolute;
+            transform: translate(-50%,-50%);
+            width: clamp(38px,6.5vw,54px);
+            height: clamp(38px,6.5vw,54px);
+            border-radius: 13px 13px 11px 11px;
+            border: 3px solid #f5d89a;
+            background: linear-gradient(145deg,#b87939,#75421f 72%,#5a2e18);
+            color: #fff8dc;
+            font: 800 clamp(13px,2.4vw,18px)/1 'Fredoka','Inter',sans-serif;
+            text-shadow: 0 2px 2px rgba(0,0,0,.65);
+            box-shadow: 0 5px 0 #4a2918,0 8px 14px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.3);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 2;
+            transition: transform .15s,filter .15s,box-shadow .15s;
+        }
+        .mountain-map-marker::after {
+            content: ''; position: absolute; left: 8px; right: 8px; top: 7px;
+            height: 2px; border-radius: 2px; background: rgba(255,238,190,.5);
+        }
+        .mountain-map-marker:active { transform: translate(-50%,-45%) scale(.96); }
+        .mountain-map-marker.selected {
+            border-color: #fff3a6;
+            background: linear-gradient(145deg,#eab308,#a16207 75%,#713f12);
+            box-shadow: 0 5px 0 #713f12,0 0 0 4px rgba(255,226,100,.35),0 10px 22px rgba(0,0,0,.45);
+            transform: translate(-50%,-50%) scale(1.12);
+            z-index: 4;
+        }
+        .mountain-map-marker.locked {
+            filter: grayscale(.85) brightness(.65);
+            cursor: not-allowed;
+            border-color: #9ca3af;
+            background: linear-gradient(145deg,#64748b,#334155);
+            box-shadow: 0 5px 0 #1e293b,0 8px 14px rgba(0,0,0,.35);
+        }
+        .mountain-map-top,.mountain-map-bottom {
+            position: absolute; left: 12px; right: 12px; z-index: 5;
+            pointer-events: none;
+        }
+        .mountain-map-top { top: 12px; }
+        .mountain-map-bottom { bottom: 12px; }
+        .mountain-map-top > *, .mountain-map-bottom > * { pointer-events: auto; }
+        @media (max-height:650px) {
+            .mountain-map-frame { min-height: 0; height: 96vh; }
+            .mountain-map-marker { width: 34px; height: 34px; border-radius: 9px; }
+        }
     </style>
 </head>
 <body class="relative w-screen h-screen m-0 p-0 overflow-hidden bg-[#0b244e]">
@@ -171,7 +243,7 @@
             <div class="relative z-10 glass-panel rounded-2xl p-3 text-white space-y-2.5 my-auto" id="mode-panel">
                 <div class="grid grid-cols-2 gap-2">
                     <button id="mode-levels-btn" type="button" class="py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 border border-white/30 cursor-pointer">
-                        🎄 Levels (1–20)
+                        🏔️ Mountain Levels
                     </button>
                     <button id="mode-continuous-btn" type="button" class="py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800/90 text-white border border-white/20 hover:bg-slate-700 cursor-pointer">
                         ♾️ Continuous Run
@@ -196,8 +268,38 @@
                     Touch and slide to move, double tap to jump
                 </div>
                 <button id="play-now-btn" type="button" class="pulse-btn w-full py-3.5 px-8 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 text-white font-extrabold text-lg sm:text-xl shadow-xl border border-white/30 cursor-pointer">
-                    🎄 Tap to Play 🎅
+                    🏔️ Choose a Mountain Level
                 </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Mountain Level Map -->
+    <div id="mountain-map-screen" class="screen-overlay hidden safe-padding">
+        <div class="mountain-map-frame">
+            <img src="map.jpg" alt="Snowy mountain level map" class="mountain-map-art" onerror="this.style.display='none'">
+            <div class="mountain-map-shade"></div>
+            <div class="mountain-map-top">
+                <div class="flex items-center justify-between gap-2">
+                    <button id="map-back-btn" type="button" class="rounded-xl bg-slate-950/85 border border-white/30 px-4 py-2 text-white text-sm font-extrabold shadow-lg">← Menu</button>
+                    <div class="rounded-xl bg-slate-950/85 border border-white/30 px-4 py-2 text-center text-white shadow-lg">
+                        <div class="text-[10px] uppercase tracking-widest text-cyan-200 font-bold">North Pole Trail</div>
+                        <div class="text-lg font-extrabold text-amber-300">Mountain Levels</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/85 border border-white/30 px-3 py-2 text-white text-xs font-bold shadow-lg">🔔 <span id="map-currency">0</span></div>
+                </div>
+            </div>
+            <div id="mountain-level-markers" class="absolute inset-0"></div>
+            <div class="mountain-map-bottom">
+                <div class="glass-panel rounded-2xl p-3 text-white flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div id="map-level-label" class="font-extrabold text-amber-300">Level 1</div>
+                        <div id="map-level-goal" class="text-xs text-slate-200">Collect 100 presents</div>
+                        <div id="map-unlock-status" class="text-[10px] text-emerald-200 font-bold">Unlocked</div>
+                    </div>
+                    <button id="map-play-btn" type="button" class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 px-5 py-3 text-slate-950 font-extrabold shadow-lg">Play Level ▶</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1834,6 +1936,79 @@
             if (gameMode === 'levels') renderLevelGrid();
         }
 
+
+        const mountainLevelPositions = [
+            [50,88],[29,82],[69,76],[45,70],[20,64],
+            [58,59],[82,53],[53,47],[27,42],[65,36],
+            [84,30],[55,25],[30,20],[68,15],[88,11],
+            [58,9],[34,12],[14,20],[42,29],[72,42]
+        ];
+
+        function renderMountainMap() {
+            const host = document.getElementById('mountain-level-markers');
+            if (!host) return;
+            host.innerHTML = '';
+            mountainLevelPositions.forEach((position, index) => {
+                const level = index + 1;
+                const locked = level > unlockedLevel;
+                const marker = document.createElement('button');
+                marker.type = 'button';
+                marker.className = 'mountain-map-marker' + (locked ? ' locked' : '') + (level === selectedLevel ? ' selected' : '');
+                marker.style.left = position[0] + '%';
+                marker.style.top = position[1] + '%';
+                marker.textContent = locked ? '🔒' : String(level);
+                marker.setAttribute('aria-label', locked ? 'Level ' + level + ' locked' : 'Select level ' + level);
+                marker.disabled = locked;
+                marker.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    if (locked) return;
+                    selectedLevel = level;
+                    renderMountainMap();
+                    updateMountainMapInfo();
+                });
+                host.appendChild(marker);
+            });
+            updateMountainMapInfo();
+            const currency = document.getElementById('map-currency');
+            if (currency) currency.textContent = String(bells);
+        }
+
+        function updateMountainMapInfo() {
+            const goal = getLevelTargetItems(selectedLevel);
+            const label = document.getElementById('map-level-label');
+            const goalEl = document.getElementById('map-level-goal');
+            const status = document.getElementById('map-unlock-status');
+            const play = document.getElementById('map-play-btn');
+            if (label) label.textContent = 'Level ' + selectedLevel;
+            if (goalEl) goalEl.textContent = 'Collect ' + goal + ' presents';
+            if (status) status.textContent = selectedLevel <= unlockedLevel ? '✓ Unlocked' : '🔒 Complete earlier levels to unlock';
+            if (play) {
+                play.disabled = selectedLevel > unlockedLevel;
+                play.textContent = play.disabled ? 'Locked' : 'Play Level ▶';
+                play.classList.toggle('opacity-50', play.disabled);
+            }
+        }
+
+        function openMountainMap() {
+            gameMode = 'levels';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('shop-screen').classList.add('hidden');
+            document.getElementById('mountain-map-screen').classList.remove('hidden');
+            document.getElementById('hud').classList.add('hidden');
+            renderMountainMap();
+        }
+
+        function closeMountainMap() {
+            document.getElementById('mountain-map-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function startSelectedMountainLevel() {
+            if (selectedLevel > unlockedLevel) return;
+            gameMode = 'levels';
+            startGame();
+        }
+
         function setupInputListeners() {
             const bindAction = (el, action) => {
                 if (!el) return;
@@ -1843,9 +2018,14 @@
                 });
             };
 
-            bindAction(document.getElementById('mode-continuous-btn'), () => setGameMode('continuous'));
-            bindAction(document.getElementById('mode-levels-btn'), () => setGameMode('levels'));
-            bindAction(document.getElementById('play-now-btn'), startGame);
+            bindAction(document.getElementById('mode-continuous-btn'), () => {
+                gameMode = 'continuous';
+                startGame();
+            });
+            bindAction(document.getElementById('mode-levels-btn'), openMountainMap);
+            bindAction(document.getElementById('play-now-btn'), openMountainMap);
+            bindAction(document.getElementById('map-back-btn'), closeMountainMap);
+            bindAction(document.getElementById('map-play-btn'), startSelectedMountainLevel);
             bindAction(document.getElementById('open-shop-btn'), openShop);
             bindAction(document.getElementById('gameover-shop-btn'), openShop);
             bindAction(document.getElementById('close-shop-btn'), closeShop);
@@ -2093,6 +2273,7 @@
         function startGame() {
             soundManager.init();
             document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('mountain-map-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             document.getElementById('pause-screen').classList.add('hidden');
             document.getElementById('hud').classList.remove('hidden');
@@ -2145,6 +2326,7 @@
             document.getElementById('game-over-screen').classList.add('hidden');
             document.getElementById('pause-screen').classList.add('hidden');
             document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('mountain-map-screen').classList.add('hidden');
             document.getElementById('hud').classList.remove('hidden');
 
             clearWorldEntities();
