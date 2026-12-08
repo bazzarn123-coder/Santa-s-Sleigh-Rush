@@ -93,15 +93,15 @@
         /* Digitally illustrated mountain level map */
         #level-picker-wrap { display:none !important; }
         .mountain-map-frame { position:relative; width:min(100%,680px); height:min(94vh,980px); height:min(94dvh,980px); min-height:540px; overflow:hidden; border-radius:26px; border:1px solid rgba(255,255,255,.4); box-shadow:0 24px 70px rgba(0,0,0,.55); background:linear-gradient(180deg,#65b9e8 0%,#c9e8f5 42%,#eff8fc 68%,#7895a7 100%); pointer-events:auto; isolation:isolate; }
-        .mountain-map-art { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
-        .mountain-map-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(9,35,65,.28),transparent 24%,rgba(12,37,57,.04) 60%,rgba(8,28,48,.18)); }
-        #mountain-level-markers { position:absolute; inset:0; z-index:3; }
-        .mountain-map-marker { position:absolute; transform:translate(-50%,-50%); width:clamp(38px,6.5vw,54px); height:clamp(38px,6.5vw,54px); border-radius:13px 13px 11px 11px; border:3px solid #f5d89a; background:linear-gradient(145deg,#b87939,#75421f 72%,#5a2e18); color:#fff8dc; font:800 clamp(13px,2.4vw,18px)/1 'Fredoka','Inter',sans-serif; text-shadow:0 2px 2px rgba(0,0,0,.65); box-shadow:0 5px 0 #4a2918,0 8px 14px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; transition:transform .35s ease,filter .35s ease,box-shadow .35s ease; }
+        .mountain-map-art { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:block; }
+        .mountain-map-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(9,35,65,.22),transparent 22%,rgba(12,37,57,.02) 60%,rgba(8,28,48,.12)); }
+        #mountain-level-markers { position:absolute !important; inset:0 !important; z-index:30 !important; display:block !important; visibility:visible !important; opacity:1 !important; overflow:visible; pointer-events:auto !important; isolation:isolate; }
+        .mountain-map-marker { position:absolute !important; display:flex !important; visibility:visible !important; opacity:1 !important; transform:translate(-50%,-50%); width:clamp(42px,7vw,58px); height:clamp(42px,7vw,58px); padding:0; border-radius:12px 12px 10px 10px; border:3px solid #f8dfa5; background:linear-gradient(145deg,#e3a65c 0%,#a75c2c 45%,#60351f 100%); color:#fffdf1; font:900 clamp(15px,2.8vw,20px)/1 'Fredoka','Inter',sans-serif; text-shadow:0 2px 3px #392012,0 0 5px #392012; box-shadow:0 6px 0 #452817,0 10px 16px rgba(0,0,0,.48),inset 0 2px 4px rgba(255,255,255,.42); align-items:center; justify-content:center; cursor:pointer; z-index:30 !important; pointer-events:auto !important; transition:transform .35s ease,filter .35s ease,box-shadow .35s ease; }
         .mountain-map-marker::after { content:''; position:absolute; left:8px; right:8px; top:7px; height:2px; border-radius:2px; background:rgba(255,238,190,.5); }
         .mountain-map-marker:active { transform:translate(-50%,-50%) scale(.96); }
         .mountain-map-marker.selected { border-color:#fff3a6; background:linear-gradient(145deg,#eab308,#a16207 75%,#713f12); box-shadow:0 5px 0 #713f12,0 0 0 4px rgba(255,226,100,.35),0 10px 22px rgba(0,0,0,.45); transform:translate(-50%,-50%) scale(1.12); z-index:4; }
-        .mountain-map-marker.locked { filter:grayscale(.85) brightness(.65); cursor:not-allowed; border-color:#9ca3af; background:linear-gradient(145deg,#64748b,#334155); box-shadow:0 5px 0 #1e293b,0 8px 14px rgba(0,0,0,.35); }
-        .mountain-map-sleigh-marker { position:absolute; z-index:6; left:50%; top:76%; transform:translate(-50%,-115%); font-size:clamp(25px,5vw,38px); line-height:1; filter:drop-shadow(0 4px 4px rgba(0,0,0,.75)); pointer-events:none; transition:left 1.65s cubic-bezier(.22,.72,.2,1),top 1.65s cubic-bezier(.22,.72,.2,1); will-change:left,top; }
+        .mountain-map-marker.locked { opacity:1 !important; filter:grayscale(.45) brightness(.88); cursor:not-allowed; border-color:#9ca3af; background:linear-gradient(145deg,#64748b,#334155); box-shadow:0 5px 0 #1e293b,0 8px 14px rgba(0,0,0,.35); }
+        .mountain-map-sleigh-marker { position:absolute; z-index:35; left:50%; top:76%; transform:translate(-50%,-115%); font-size:clamp(25px,5vw,38px); line-height:1; filter:drop-shadow(0 4px 4px rgba(0,0,0,.75)); pointer-events:none; transition:left 1.65s cubic-bezier(.22,.72,.2,1),top 1.65s cubic-bezier(.22,.72,.2,1); will-change:left,top; }
         .mountain-map-top,.mountain-map-bottom { position:absolute; left:12px; right:12px; z-index:7; pointer-events:none; }
         .mountain-map-top { top:12px; }
         .mountain-map-bottom { bottom:12px; }
@@ -227,15 +227,53 @@
     <div id="mountain-map-screen" class="screen-overlay hidden safe-padding">
         <div class="mountain-map-frame">
             <svg class="mountain-map-art" viewBox="0 0 680 980" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="mapSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58a9d7"/><stop offset=".58" stop-color="#d7eff9"/><stop offset="1" stop-color="#f4fbff"/></linearGradient><linearGradient id="mapMountain" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f8fdff"/><stop offset=".36" stop-color="#b9d7e7"/><stop offset="1" stop-color="#66879e"/></linearGradient><linearGradient id="mapPine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28634f"/><stop offset="1" stop-color="#102f35"/></linearGradient><linearGradient id="mapTrail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8d8"/><stop offset="1" stop-color="#d8b77d"/></linearGradient></defs>
-<rect width="680" height="980" fill="url(#mapSky)"/><circle cx="548" cy="145" r="62" fill="#fff8d7" opacity=".72"/>
-<g fill="#fff" opacity=".52"><ellipse cx="130" cy="170" rx="105" ry="24"/><ellipse cx="390" cy="220" rx="135" ry="27"/><ellipse cx="600" cy="300" rx="95" ry="20"/></g>
-<path d="M0 420 115 250 190 335 315 115 430 310 535 180 680 390V980H0Z" fill="#9bbdce" opacity=".62"/><path d="M0 535 135 285 230 430 355 170 485 405 590 255 680 420V980H0Z" fill="url(#mapMountain)"/>
-<path d="m270 340 85-170 91 164-72-48-22 37-35-45Z" fill="#fff" opacity=".95"/><path d="m525 385 65-130 90 165-72-43-23 29-30-42Z" fill="#fff" opacity=".9"/>
-<path d="M0 520Q150 435 265 510T500 475T680 495V980H0Z" fill="#dcecf1"/><path d="M0 650Q130 560 250 640T470 610T680 625V980H0Z" fill="#a9c7d1"/><path d="M0 760Q150 675 290 740T520 715T680 735V980H0Z" fill="#7294a1"/><path d="M0 845Q180 765 330 830T680 815V980H0Z" fill="#436b70"/>
-<path d="M340 960 C470 890 170 865 250 790 S520 710 420 660 S160 620 250 560 S510 510 410 455 S170 400 250 340 S490 290 410 245 S290 210 350 170" fill="none" stroke="#9d835c" stroke-width="34" opacity=".45" stroke-linecap="round"/><path d="M340 960 C470 890 170 865 250 790 S520 710 420 660 S160 620 250 560 S510 510 410 455 S170 400 250 340 S490 290 410 245 S290 210 350 170" fill="none" stroke="url(#mapTrail)" stroke-width="25" stroke-linecap="round" stroke-dasharray="2 3"/>
-<g fill="url(#mapPine)" stroke="#eaf7fa" stroke-width="2" stroke-linejoin="round"><path d="m45 730 38-85 38 85h-22l31 55H36l31-55Z"/><path d="m560 690 35-78 35 78h-20l28 48h-86l28-48Z"/><path d="m105 850 30-70 30 70h-17l25 43h-76l25-43Z"/><path d="m610 850 32-76 32 76h-18l25 44h-70l25-44Z"/><path d="m25 500 29-68 29 68H67l24 40H17l24-40Z"/><path d="m620 520 29-68 29 68h-16l24 40h-74l24-40Z"/><path d="m120 385 27-62 27 62h-15l22 38h-68l22-38Z"/><path d="m540 390 28-66 28 66h-16l23 40h-70l23-40Z"/><path d="m70 925 28-65 28 65h-16l23 39H63l23-39Z"/><path d="m550 940 30-70 30 70h-17l25 42h-76l25-42Z"/></g>
-<g fill="#fff" opacity=".68"><circle cx="90" cy="300" r="4"/><circle cx="585" cy="570" r="5"/><circle cx="180" cy="710" r="4"/><circle cx="470" cy="835" r="5"/><circle cx="330" cy="410" r="4"/></g></svg>
+<defs>
+ <linearGradient id="mapSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#347eae"/><stop offset=".38" stop-color="#9bcce5"/><stop offset=".72" stop-color="#e8f5fb"/><stop offset="1" stop-color="#f9fcff"/></linearGradient>
+ <linearGradient id="mapIce" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".32" stop-color="#dff1fa"/><stop offset=".7" stop-color="#8eb2c8"/><stop offset="1" stop-color="#456b83"/></linearGradient>
+ <linearGradient id="mapShadow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8eaf3"/><stop offset=".45" stop-color="#7599b0"/><stop offset="1" stop-color="#34576d"/></linearGradient>
+ <linearGradient id="mapPine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#43846b"/><stop offset=".45" stop-color="#205344"/><stop offset="1" stop-color="#102d32"/></linearGradient>
+ <linearGradient id="mapWood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4c47b"/><stop offset=".5" stop-color="#a95f30"/><stop offset="1" stop-color="#59331f"/></linearGradient>
+ <linearGradient id="mapPath" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#d7bd91"/></linearGradient>
+ <filter id="mapGlow"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="mapShadowBlur"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="680" height="980" fill="url(#mapSky)"/>
+<circle cx="545" cy="145" r="75" fill="#fff8d9" opacity=".6" filter="url(#mapGlow)"/><circle cx="545" cy="145" r="43" fill="#fff9e5" opacity=".85"/>
+<g fill="#fff" opacity=".55"><path d="M20 195q30-34 66-5 40-38 83 0 29 30-8 37H38q-34-8-18-32Z"/><path d="M390 250q30-35 68-6 40-39 83 0 29 30-8 37H408q-34-8-18-31Z"/></g>
+<!-- distant alpine ridges -->
+<path d="M0 445 72 332 126 375 225 205 300 335 394 125 492 342 570 225 680 400V980H0Z" fill="#7598ae" opacity=".7"/>
+<path d="m30 414 96-176 52 99 47-132 78 130-78-39-30 46-30-34-36 58-33-31Z" fill="#eff8fc"/>
+<path d="m294 337 100-212 105 226-80-65-29 47-35-47-28 40Z" fill="#f8fdff"/>
+<path d="m500 382 70-157 110 174-74-54-32 38-35-41Z" fill="#eef8fd"/>
+<!-- main dramatic mountain wall -->
+<path d="M0 555 95 365 162 455 280 230 365 405 455 260 565 445 625 350 680 440V980H0Z" fill="url(#mapIce)"/>
+<path d="m95 365 67 90-39-15-28 40-34-38Z" fill="#fff"/><path d="m280 230 85 175-58-42-27 48-34-46-39 51Z" fill="#fff"/>
+<path d="m455 260 110 185-66-44-36 46-35-53-35 38Z" fill="#fff"/><path d="m565 445 60-95 55 90-49-24-28 31Z" fill="#fff"/>
+<path d="M0 555 95 365l-8 122 55-22-32 84 55 27-75 22-90 70Z" fill="#799db3" opacity=".72"/>
+<path d="m280 230 85 175-30-10-15 65-36-34-36 70-19-42-52 65 47-124Z" fill="url(#mapShadow)" opacity=".56"/>
+<path d="m455 260 110 185-47-15-17 55-41-47-34 44-17-48-48 45Z" fill="#6c91a8" opacity=".45"/>
+<!-- rolling snow fields -->
+<path d="M0 530q110-65 212 6t215-6q126-62 253 10v440H0Z" fill="#edf7f8"/>
+<path d="M0 645q118-88 235-8t220-3q112-72 225-8v354H0Z" fill="#d1e5e9"/>
+<path d="M0 760q145-100 270-13t225-12q95-55 185-3v248H0Z" fill="#a6c5d0"/>
+<path d="M0 860q160-90 310-18t370-15v153H0Z" fill="#648b99"/>
+<!-- winding groomed trail -->
+<path d="M340 1000 C455 930 180 895 260 820 S520 750 420 685 S165 650 250 585 S520 535 415 475 S160 430 250 365 S500 315 410 255" fill="none" stroke="#9d7652" stroke-width="43" opacity=".34" stroke-linecap="round"/>
+<path d="M340 1000 C455 930 180 895 260 820 S520 750 420 685 S165 650 250 585 S520 535 415 475 S160 430 250 365 S500 315 410 255" fill="none" stroke="url(#mapPath)" stroke-width="32" stroke-linecap="round"/>
+<path d="M340 1000 C455 930 180 895 260 820 S520 750 420 685 S165 650 250 585 S520 535 415 475 S160 430 250 365 S500 315 410 255" fill="none" stroke="#b8a17e" stroke-width="2" stroke-dasharray="5 13" opacity=".55"/>
+<!-- evergreen forest -->
+<g fill="url(#mapPine)" stroke="#d9edf0" stroke-width="2" stroke-linejoin="round">
+<path d="m18 690 42-96 42 96H78l32 57H10l32-57Z"/><path d="m84 760 35-80 35 80h-20l27 48H77l27-48Z"/><path d="m560 710 43-98 43 98h-25l32 57h-100l32-57Z"/><path d="m615 800 34-78 34 78h-20l26 46h-80l26-46Z"/>
+<path d="m25 890 34-78 34 78H73l26 46H19l26-46Z"/><path d="m540 900 38-87 38 87h-22l28 50h-88l28-50Z"/>
+<path d="m130 510 28-65 28 65h-16l22 39h-68l22-39Z"/><path d="m520 530 31-72 31 72h-18l24 42h-74l24-42Z"/>
+<path d="m40 440 25-58 25 58H75l19 34H36l19-34Z"/><path d="m610 470 26-60 26 60h-15l20 35h-61l20-35Z"/>
+</g>
+<g fill="#f7fdff" opacity=".85"><circle cx="83" cy="593" r="5"/><circle cx="603" cy="610" r="6"/><circle cx="145" cy="690" r="4"/><circle cx="565" cy="780" r="5"/><circle cx="330" cy="510" r="5"/><circle cx="230" cy="830" r="4"/></g>
+<!-- tiny alpine lodge -->
+<g transform="translate(490 820)"><path d="M-33 0 0-27 34 0v35h-67Z" fill="#815033" stroke="#f4dfb8" stroke-width="3"/><path d="M-40 1 0-34 40 1" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="-10" y="12" width="19" height="23" fill="#f4c76f"/><rect x="-27" y="9" width="10" height="11" fill="#bdeaff"/></g>
+<!-- snow glints -->
+<g fill="#fff" opacity=".8"><path d="m190 560 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m470 600 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="m350 300 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g>
+</svg>
             <div class="mountain-map-shade"></div>
             <div class="mountain-map-top">
                 <div class="flex items-center justify-between gap-2">
