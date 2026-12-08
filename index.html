@@ -90,7 +90,7 @@
             pointer-events: none !important;
         }
 
-        /* Original illustrated map.jpg is the map artwork; level controls sit over its wooden markers. */
+        /* Digitally illustrated mountain map with interactive level controls. */
         #level-picker-wrap { display:none !important; }
         .mountain-map-frame { position:relative; width:min(100%,430px,calc(94dvh * .45)); aspect-ratio:1080 / 2400; height:auto; max-height:94dvh; min-height:0; overflow:hidden; border-radius:22px; border:1px solid rgba(255,255,255,.4); box-shadow:0 24px 70px rgba(0,0,0,.55); background:#b9d9e8; pointer-events:auto; isolation:isolate; }
         .mountain-map-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; z-index:0; pointer-events:none; display:block; }
@@ -1923,7 +1923,7 @@
 
         let mountainMapTravelFromLevel = null;
 
-        // Coordinates are aligned to the wooden level discs in the original map.jpg artwork.
+        // Percentage coordinates place all 20 interactive levels along the mountain trail.
         // Levels 4, 7 and 13 are added as matching wooden markers where the artwork has gaps.
         const mountainLevelPositions = [
             [26.5,84.0],[50.0,81.3],[73.5,78.4],[62.0,75.8],[50.0,73.9],
