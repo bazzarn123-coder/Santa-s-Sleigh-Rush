@@ -1529,14 +1529,6 @@
                 candyCanePickups.push(cane);
             }
 
-            if (flightPhase === 'ground' && Math.random() < 0.16 && magnetPickups.length < 1) {
-                const mLane = laneChoices[2];
-                const magnet = createMagnetPickupMesh();
-                // Magnet pickups always sit at reachable sleigh height on the track.
-                magnet.position.set(mLane, 1.1, zPos + 7);
-                scene.add(magnet);
-                magnetPickups.push(magnet);
-            }
         }
 
         function spawnFlightForestRow(z) {
@@ -1574,15 +1566,6 @@
                     presents.push(gift);
                 });
 
-                // Add up to two airborne magnets during the flight section.
-                if (magnetPickups.length < 2 && Math.random() < 0.42) {
-                    const magnetLane = lanes[Math.floor(Math.random() * lanes.length)];
-                    const magnet = createMagnetPickupMesh();
-                    magnet.position.set(magnetLane, 8.9, z + 32);
-                    scene.add(magnet);
-                    magnetPickups.push(magnet);
-                }
-
                 const coin = createStarCoinMesh();
                 coin.position.set(lanes[1], 8.9, z + 15);
                 scene.add(coin);
@@ -1599,6 +1582,18 @@
             for (let row = 0; row < 4; row++) {
                 spawnFlightForestRow(100 + row * 38);
             }
+
+            // Place exactly two visible airborne magnets: one near the start
+            // of the flight route and one around its midpoint.
+            [
+                { lane: -laneWidth, z: 132 },
+                { lane: laneWidth, z: 208 }
+            ].forEach(({ lane, z }) => {
+                const magnet = createMagnetPickupMesh();
+                magnet.position.set(lane, 8.9, z);
+                scene.add(magnet);
+                magnetPickups.push(magnet);
+            });
         }
 
         function clearFlightForest() {
