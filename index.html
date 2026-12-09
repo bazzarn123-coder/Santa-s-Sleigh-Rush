@@ -224,17 +224,17 @@
             position:relative !important;
             inset:auto !important;
             display:block;
-            width:110% !important;
+            width:120% !important;
             height:auto !important;
-            margin-left:-5%;
+            margin-left:-10%;
             max-height:none !important;
             object-fit:contain !important;
         }
         #map-level-nodes {
             position:absolute;
-            left:-5%;
+            left:-10%;
             top:0;
-            width:110%;
+            width:120%;
             height:auto;
             aspect-ratio:672 / 1493;
             pointer-events:none;
@@ -2020,6 +2020,7 @@
                     if (mapTravelTimer) clearTimeout(mapTravelTimer);
                     btn.disabled = true;
                     animateMapSleighToLevel(lvl);
+                    centerMapOnLevel(lvl, 'smooth');
                     mapTravelTimer = setTimeout(() => {
                         document.getElementById('levels-screen').classList.add('hidden');
                         startGame();
@@ -2045,13 +2046,16 @@
                 mapTravelTargetLevel = null;
                 mapSleighLevel = Math.max(1, Math.min(TOTAL_LEVELS, latestCompletedLevel || 1));
                 positionMapSleigh();
-                requestAnimationFrame(() => animateMapSleighToLevel(target));
+                requestAnimationFrame(() => {
+                    animateMapSleighToLevel(target);
+                    centerMapOnLevel(target, 'smooth');
+                });
             }
         }
 
-        function centerMapOnSelectedLevel() {
+        function centerMapOnLevel(level, behavior = 'smooth') {
             const stage = document.getElementById('level-map-stage');
-            const node = document.querySelector(`#map-level-nodes .map-level-node[data-level="${selectedLevel}"]`);
+            const node = document.querySelector(`#map-level-nodes .map-level-node[data-level="${level}"]`);
             if (!stage || !node) return;
             const stageRect = stage.getBoundingClientRect();
             const nodeRect = node.getBoundingClientRect();
@@ -2059,7 +2063,14 @@
             const stageCenterY = stageRect.top + stage.clientHeight / 2;
             const targetScroll = stage.scrollTop + nodeCenterY - stageCenterY;
             const maxScroll = Math.max(0, stage.scrollHeight - stage.clientHeight);
-            stage.scrollTo({ top: Math.max(0, Math.min(maxScroll, targetScroll)), behavior: 'auto' });
+            stage.scrollTo({
+                top: Math.max(0, Math.min(maxScroll, targetScroll)),
+                behavior
+            });
+        }
+
+        function centerMapOnSelectedLevel() {
+            centerMapOnLevel(selectedLevel, 'auto');
         }
 
         function positionMapSleigh(pointsOverride) {
