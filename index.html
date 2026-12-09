@@ -1529,6 +1529,13 @@
                 candyCanePickups.push(cane);
             }
 
+            // Ground magnets may still appear randomly, with at most one active.
+            if (Math.random() < 0.16 && magnetPickups.length < 1) {
+                const magnet = createMagnetPickupMesh();
+                magnet.position.set(laneChoices[2], 1.1, zPos + 7);
+                scene.add(magnet);
+                magnetPickups.push(magnet);
+            }
         }
 
         function spawnFlightForestRow(z) {
