@@ -200,8 +200,14 @@
             box-sizing:border-box;
         }
         #splash-img { object-fit:cover; object-position:center; }
-        /* Keep the mode selector a little lower so more of the splash artwork shows. */
-        #mode-panel { transform:translateY(clamp(12px, 4vh, 34px)); }
+        /* Keep the centre of Santa's splash artwork clear: move mode buttons
+           into the upper part of the screen and leave shop/play controls below. */
+        #mode-panel {
+            align-self:stretch;
+            margin-top:clamp(12px, 4vh, 34px) !important;
+            margin-bottom:auto !important;
+            transform:none;
+        }
         #levels-screen { background:#9ec8e8 !important; }
         #level-map-stage {
             position:absolute !important;
