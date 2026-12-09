@@ -369,8 +369,8 @@
             <div class="text-center">
                 <div class="text-4xl">🎅🛠️</div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-300">Sleigh Workshop</h2>
-                <p class="text-slate-300 text-sm">Spend coins between runs. Choose ONE power-up for your next run. If you crash, you can buy another for your next attempt.</p>
-                <p id="powerup-slots" class="text-xs text-amber-200 font-bold">Choose one power-up for your next run</p>
+                <p class="text-slate-300 text-sm">Spend coins between runs. Buy either upgrade or both for your next run.</p>
+                <p id="powerup-slots" class="text-xs text-amber-200 font-bold">Choose either or both upgrades for your next run</p>
                 <div class="mt-2 inline-flex items-center gap-2 rounded-full bg-slate-900/80 px-4 py-2 text-amber-300 font-extrabold">🪙 <span id="shop-currency">0</span> coins</div>
             </div>
             <div class="grid gap-3">
@@ -625,11 +625,7 @@
         let highScore = 0;
         let coins = 0;
         const upgrades = { magnet: 0, hull: 0 }; // Temporary effect flags for the current run only.
-        let queuedPowerupKey = null;
-        // One shop power-up purchase is allowed for each attempt. A purchase made
-        // between attempts is reserved for the next run; dying opens a fresh allowance.
-        let powerupPurchaseUsedThisRun = false;
-        let powerupPurchaseQueued = false;
+        const queuedPowerups = { magnet: false, hull: false };
         let shieldHits = 0;
         let magnetTimer = 0;
         let totalPresentsCollected = 0;
@@ -2306,19 +2302,21 @@
                 { key: 'hull', cost: 40, label: '🛡️ Buy Reinforced Hull', detail: 'Two extra shield charges selected for your next run' },
             ];
             const slotsEl = document.getElementById('powerup-slots');
-            if (slotsEl) slotsEl.textContent = queuedPowerupKey
-                ? '1/1 power-up selected for your next run'
-                : 'Choose ONE power-up purchase for your next run';
+            if (slotsEl) {
+                const selected = Object.keys(queuedPowerups).filter(key => queuedPowerups[key]).length;
+                slotsEl.textContent = selected
+                    ? `${selected}/2 upgrades selected for your next run`
+                    : 'Choose either or both upgrades for your next run';
+            }
             items.forEach(item => {
                 const lvlEl = document.getElementById(item.key + '-level');
-                if (lvlEl) lvlEl.innerText = queuedPowerupKey === item.key ? 'SELECTED' : 'NEXT RUN';
+                if (lvlEl) lvlEl.innerText = queuedPowerups[item.key] ? 'SELECTED' : 'NEXT RUN';
                 const btn = document.getElementById('buy-' + item.key);
                 if (!btn) return;
-                const purchaseLocked = !!queuedPowerupKey || powerupPurchaseUsedThisRun;
-                if (queuedPowerupKey === item.key) btn.innerText = 'SELECTED FOR NEXT RUN';
-                else if (purchaseLocked) btn.innerText = 'ONE PURCHASE ONLY';
+                const alreadySelected = queuedPowerups[item.key];
+                if (alreadySelected) btn.innerText = 'SELECTED FOR NEXT RUN';
                 else btn.innerText = item.label + ' · ' + item.cost + ' 🪙';
-                btn.disabled = purchaseLocked || coins < item.cost;
+                btn.disabled = alreadySelected || coins < item.cost;
                 btn.classList.toggle('opacity-40', btn.disabled);
             });
             ['sleigh', 'reindeer', 'trail'].forEach(renderCosmeticGroup);
@@ -2349,8 +2347,8 @@
             const costs = { magnet: 25, hull: 40 };
             const message = document.getElementById('shop-message');
             if (!Object.prototype.hasOwnProperty.call(costs, key)) return;
-            if (queuedPowerupKey || powerupPurchaseUsedThisRun) {
-                if (message) message.innerText = 'You can only buy ONE power-up for each run. Your next purchase unlocks after you crash or finish.';
+            if (queuedPowerups[key]) {
+                if (message) message.innerText = 'This upgrade is already selected for your next run.';
                 return;
             }
             const cost = costs[key];
@@ -2359,10 +2357,9 @@
                 return;
             }
             coins -= cost;
-            queuedPowerupKey = key;
-            powerupPurchaseQueued = true;
+            queuedPowerups[key] = true;
             saveProgress();
-            if (message) message.innerText = 'Power-up ready! It will be active for your next run only.';
+            if (message) message.innerText = 'Upgrade purchased! You can still buy the other upgrade for your next run.';
             refreshShop();
         }
 
@@ -2442,11 +2439,11 @@
         }
 
         function restartGameVariables() {
-            powerupPurchaseUsedThisRun = powerupPurchaseQueued;
             Object.keys(upgrades).forEach(key => upgrades[key] = 0);
-            if (queuedPowerupKey) upgrades[queuedPowerupKey] = queuedPowerupKey === 'hull' ? 2 : 1;
-            queuedPowerupKey = null;
-            powerupPurchaseQueued = false;
+            upgrades.magnet = queuedPowerups.magnet ? 1 : 0;
+            upgrades.hull = queuedPowerups.hull ? 2 : 0;
+            queuedPowerups.magnet = false;
+            queuedPowerups.hull = false;
             scenerySpawnAccumulator = 0;
             score = 0;
             levelItemsCollected = 0;
@@ -2493,9 +2490,6 @@
             if (levelCompletePending) return;
             levelCompletePending = true;
             gameState = GAME_STATES.GAMEOVER;
-            powerupPurchaseUsedThisRun = false;
-            powerupPurchaseQueued = false;
-            queuedPowerupKey = null;
             Object.keys(upgrades).forEach(key => upgrades[key] = 0);
             soundManager.playHeartRestored();
 
@@ -2534,9 +2528,6 @@
 
         function triggerGameOver() {
             gameState = GAME_STATES.GAMEOVER;
-            powerupPurchaseUsedThisRun = false;
-            powerupPurchaseQueued = false;
-            queuedPowerupKey = null;
             Object.keys(upgrades).forEach(key => upgrades[key] = 0);
             soundManager.playCrash();
             if (score > highScore) {
