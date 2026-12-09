@@ -372,7 +372,6 @@
                 <p class="text-slate-300 text-sm">Spend coins between runs. Buy either upgrade or both for your next run.</p>
                 <p id="powerup-slots" class="text-xs text-amber-200 font-bold">Choose either or both upgrades for your next run</p>
                 <div class="mt-2 inline-flex items-center gap-2 rounded-full bg-slate-900/80 px-4 py-2 text-amber-300 font-extrabold">🪙 <span id="shop-currency">0</span> coins</div>
-                <button id="reset-coins-test-btn" type="button" class="mt-2 w-full rounded-xl border border-amber-300/40 bg-slate-800 hover:bg-slate-700 py-2 text-xs font-bold text-amber-200 cursor-pointer">🧪 TESTING: Reset coins to 0</button>
             </div>
             <div class="grid gap-3">
                 <div class="rounded-2xl bg-slate-900/70 border border-cyan-300/20 p-4">
@@ -2142,7 +2141,6 @@
             bindAction(document.getElementById('open-shop-btn'), openShop);
             bindAction(document.getElementById('gameover-shop-btn'), openShop);
             bindAction(document.getElementById('close-shop-btn'), closeShop);
-            bindAction(document.getElementById('reset-coins-test-btn'), resetCoinsForTesting);
             bindAction(document.getElementById('buy-magnet'), () => buyUpgrade('magnet'));
             bindAction(document.getElementById('buy-hull'), () => buyUpgrade('hull'));
             bindAction(document.getElementById('resume-btn'), togglePause);
@@ -2257,14 +2255,6 @@
                 const el = document.getElementById(id);
                 if (el) el.innerText = String(coins);
             });
-        }
-
-        function resetCoinsForTesting() {
-            if (!window.confirm('Reset your spendable coins to 0? Your levels, scores and unlocked cosmetics will stay as they are.')) return;
-            coins = 0;
-            saveProgress();
-            const message = document.getElementById('shop-message');
-            if (message) message.textContent = 'Testing reset complete — your coins are now 0.';
         }
 
         function applyCosmeticLooks() {
