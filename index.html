@@ -974,7 +974,8 @@
         }
 
         function createSnowflakes() {
-            const particleCount = 260;
+            // Denser snowfall is shared by every level and game mode.
+            const particleCount = 520;
             const geometry = new THREE.BufferGeometry();
             const positions = new Float32Array(particleCount * 3);
             for (let i = 0; i < particleCount * 3; i += 3) {
@@ -985,10 +986,10 @@
             geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
             const material = new THREE.PointsMaterial({
-                size: 0.5,
+                size: 0.55,
                 color: 0xcfe2ff,
                 transparent: true,
-                opacity: 0.8,
+                opacity: 0.85,
                 depthWrite: false
             });
             snowflakes = new THREE.Points(geometry, material);
