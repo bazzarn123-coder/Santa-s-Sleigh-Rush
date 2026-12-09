@@ -1591,14 +1591,18 @@
                 spawnFlightForestRow(100 + row * 38);
             }
 
-            // Place exactly two visible airborne magnets: one near the start
-            // of the flight route and one around its midpoint.
-            [
-                { lane: -laneWidth, z: 132 },
-                { lane: laneWidth, z: 208 }
-            ].forEach(({ lane, z }) => {
+            // Place exactly two visible airborne magnets at varied lanes
+            // and distances so their positions do not repeat in a fixed pattern.
+            const magnetLanes = [-laneWidth, 0, laneWidth]
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 2);
+            const magnetPositions = [
+                { lane: magnetLanes[0], z: 115 + Math.random() * 40 },
+                { lane: magnetLanes[1], z: 175 + Math.random() * 40 }
+            ];
+            magnetPositions.forEach(({ lane, z }) => {
                 const magnet = createMagnetPickupMesh();
-                magnet.position.set(lane, 8.9, z);
+                magnet.position.set(lane, 8.4 + Math.random() * 0.7, z);
                 scene.add(magnet);
                 magnetPickups.push(magnet);
             });
