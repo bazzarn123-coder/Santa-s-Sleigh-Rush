@@ -269,6 +269,15 @@
         }
         .map-level-node:focus-visible { outline:3px solid #facc15; outline-offset:2px; border-radius:10px; }
         .map-back-btn { position:absolute; z-index:5; top:8px; left:8px; }
+        /* This button belongs to the screen overlay, not the scrolling map. */
+        .map-shop-btn {
+            position:absolute;
+            z-index:8;
+            left:50%;
+            bottom:max(14px, env(safe-area-inset-bottom));
+            transform:translateX(-50%);
+            min-width:190px;
+        }
     </style>
 <!-- Workshop reset-button removal deployment refresh: 2026-12-09 -->
 </head>
@@ -352,15 +361,9 @@
                 </div>
             </div>
 
-            <!-- Bottom Shop & Play Controls -->
-            <div class="relative z-10 space-y-2.5 pt-2">
-                <div class="flex gap-2">
-                    <button id="open-shop-btn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold shadow-lg border border-white/40 cursor-pointer">🛍️ Sleigh Shop</button>
-                    <div class="glass-panel rounded-2xl px-4 py-3 text-white font-bold flex items-center pointer-events-none">🪙 <span id="menu-currency" class="ml-2">0</span></div>
-                </div>
-                <div class="glass-panel rounded-2xl px-4 py-2 text-center text-white text-xs font-bold tracking-wide border border-white/25 pointer-events-none">
-                    Touch and slide to move, double tap to jump
-                </div>
+            <!-- Bottom splash instruction; shop and coins are shown on the map instead. -->
+            <div class="relative z-10 glass-panel rounded-2xl px-4 py-2 text-center text-white text-xs font-bold tracking-wide border border-white/25 pointer-events-none">
+                Touch and slide to move, double tap to jump
             </div>
         </div>
     </div>
@@ -372,6 +375,9 @@
             <button id="levels-back-btn" class="map-back-btn py-2 px-3 rounded-xl bg-slate-950/85 text-white text-xs font-extrabold border border-white/50 shadow-lg" type="button">← Back</button>
             <div id="map-level-nodes"></div>
         </div>
+        <button id="open-shop-btn" type="button" class="map-shop-btn pointer-events-auto rounded-2xl px-7 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold shadow-xl border-2 border-white/70">
+            🛍️ Sleigh Shop
+        </button>
     </div>
 
     <!-- One-purchase-per-run Power-up Workshop -->
