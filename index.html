@@ -1575,6 +1575,15 @@
                     presents.push(gift);
                 });
 
+                // Add up to two airborne magnets during the flight section.
+                if (magnetPickups.length < 2 && Math.random() < 0.42) {
+                    const magnetLane = lanes[Math.floor(Math.random() * lanes.length)];
+                    const magnet = createMagnetPickupMesh();
+                    magnet.position.set(magnetLane, 8.9, z + 32);
+                    scene.add(magnet);
+                    magnetPickups.push(magnet);
+                }
+
                 const coin = createStarCoinMesh();
                 coin.position.set(lanes[1], 8.9, z + 15);
                 scene.add(coin);
@@ -2794,7 +2803,8 @@
 
                 const magnetActive = magnetTimer > 0;
                 const magnetRadius = magnetActive ? (2.8 + upgrades.magnet * 1.4) : 0;
-                const pickupRadius = magnetActive ? (1.85 + upgrades.magnet * 0.3) : 1.4;
+                const pickupRadius = 1.4;
+                const presentPickupRadius = magnetActive ? (1.85 + upgrades.magnet * 0.3) : pickupRadius;
 
                 for (let i = presents.length - 1; i >= 0; i--) {
                     const pres = presents[i];
@@ -2811,7 +2821,7 @@
                         pres.position.y += (santaGroup.position.y + 0.6 - pres.position.y) * pull;
                     }
 
-                    if (!pres.userData.collected && distZ < 1.5 && distX < pickupRadius && distY < 2.0) {
+                    if (!pres.userData.collected && distZ < 1.5 && distX < presentPickupRadius && distY < 2.0) {
                         pres.userData.collected = true;
                         scene.remove(pres);
                         presents.splice(i, 1);
@@ -2861,12 +2871,6 @@
                     const dx = Math.abs(coin.position.x - santaGroup.position.x);
                     const dy = Math.abs(coin.position.y - santaGroup.position.y);
 
-                    if (!coin.userData.collected && magnetActive && dz < 13 && dx < magnetRadius + 1.4) {
-                        const pull = Math.min(1, delta * (4.2 + upgrades.magnet * 1.2));
-                        coin.position.x += (santaGroup.position.x - coin.position.x) * pull;
-                        coin.position.y += (santaGroup.position.y + 0.8 - coin.position.y) * pull;
-                    }
-
                     if (!coin.userData.collected && dz < 1.5 && dx < pickupRadius && dy < 2.0) {
                         coin.userData.collected = true;
                         scene.remove(coin);
@@ -2899,14 +2903,30 @@
                         cane.position.y += (santaGroup.position.y + 0.6 - cane.position.y) * pull;
                     }
 
-                    if (!cane.userData.collected && dz < 1.5 && dx < pickupRadius && dy < 2.1) {
+                    if (!cane.userData.collected && magnetActive && dz < 13 && dx < magnetRadius + 1.4) {
+                        const pull = Math.min(1, delta * (4.2 + upgrades.magnet * 1.2));
+                        cane.position.x += (santaGroup.position.x - cane.position.x) * pull;
+                        cane.position.y += (santaGroup.position.y + 0.6 - cane.position.y) * pull;
+                    }
+
+                    if (!cane.userData.collected && dz < 1.5 && dx < presentPickupRadius && dy < 2.1) {
                         cane.userData.collected = true;
                         scene.remove(cane);
                         candyCanePickups.splice(i, 1);
-                        score += 25 * combo;
+                        score += 10 * combo;
+                        combo = Math.min(combo + 1, 10);
 
-                        // In Levels mode, presents AND candy canes count as items.
-                        // Coins, coins/currency and power-ups do not count toward the goal.
+                        // Candy canes count exactly like presents for collection goals and totals.
+                        if (flightPhase === 'flight') {
+                            airPresents++;
+                            if (airPresents >= 50) beginLanding();
+                        } else if (flightPhase === 'ground') {
+                            groundPresents++;
+                            if (groundPresents >= 20) beginFlight();
+                        }
+
+                        totalPresentsCollected++;
+                        lifetimePresents++;
                         if (gameMode === 'levels') {
                             levelItemsCollected++;
                             const target = getLevelTargetItems(selectedLevel);
@@ -2916,7 +2936,11 @@
                         }
 
                         saveProgress();
+                        updateFlightHUD();
                         soundManager.playChime();
+                        if (totalPresentsCollected % 25 === 0 && lives < MAX_LIVES) {
+                            spawnHeartPickup();
+                        }
                         updateHUD();
                     } else if (cane.position.z < -10) {
                         scene.remove(cane);
