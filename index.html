@@ -380,9 +380,6 @@
             <div id="map-level-nodes"></div>
         </div>
         <button id="levels-back-btn" class="map-back-btn pointer-events-auto py-2 px-3 rounded-xl bg-slate-950/85 text-white text-xs font-extrabold border border-white/50 shadow-lg" type="button">← Back</button>
-        <button id="finale-preview-btn" type="button" class="pointer-events-auto absolute z-10 right-3 top-14 sm:right-5 sm:top-16 rounded-xl px-3 py-2 bg-purple-700/90 hover:bg-purple-600 text-white text-xs font-extrabold border border-white/40 shadow-lg">
-            🏆 Preview Level 20 Finale
-        </button>
         <button id="open-shop-btn" type="button" class="map-shop-btn pointer-events-auto rounded-2xl px-7 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold shadow-xl border-2 border-white/70">
             🛍️ Sleigh Shop
         </button>
@@ -2209,7 +2206,6 @@
 
             bindAction(document.getElementById('mode-continuous-btn'), () => { setGameMode('continuous'); startGame(); });
             bindAction(document.getElementById('mode-levels-btn'), openLevelsScreen);
-            bindAction(document.getElementById('finale-preview-btn'), showFinalePreview);
             bindAction(document.getElementById('levels-back-btn'), () => { document.getElementById('levels-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); });
             bindAction(document.getElementById('open-shop-btn'), openShop);
             bindAction(document.getElementById('gameover-shop-btn'), openShop);
@@ -2679,28 +2675,6 @@
                 finaleAnimationFrame = requestAnimationFrame(renderFrame);
             };
             renderFrame();
-        }
-
-        function showFinalePreview() {
-            if (levelMapReturnTimer) clearTimeout(levelMapReturnTimer);
-            levelMapReturnTimer = null;
-            soundManager.init();
-            gameState = GAME_STATES.GAMEOVER;
-            document.getElementById('levels-screen').classList.add('hidden');
-            document.getElementById('hud').classList.add('hidden');
-            document.getElementById('end-icon').textContent = '🏆🎄✨';
-            document.getElementById('end-title').textContent = 'Congratulations, Santa!';
-            document.getElementById('end-title').className = 'text-3xl sm:text-4xl font-extrabold text-emerald-300 text-glow mb-1';
-            document.getElementById('end-subtitle').textContent = 'You’ve completed all 20 levels! Now try the unlimited Endless Run.';
-            document.getElementById('final-score').innerText = String(score);
-            document.getElementById('final-highscore').innerText = String(highScore);
-            document.getElementById('next-level-btn').classList.add('hidden');
-            document.getElementById('endless-after-complete-btn').classList.remove('hidden');
-            document.getElementById('restart-btn').classList.add('hidden');
-            document.getElementById('game-over-screen').classList.remove('hidden');
-            startFinaleEffects();
-            soundManager.playVictory();
-            levelMapReturnTimer = setTimeout(returnToLevelMap, 10000);
         }
 
         function returnToLevelMap() {
