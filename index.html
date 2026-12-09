@@ -100,6 +100,11 @@
         .text-glow {
             text-shadow: 0 0 25px rgba(239, 68, 68, 0.7), 0 0 50px rgba(234, 179, 8, 0.5);
         }
+        /* Keep pickup and status messages subtle so they do not obscure the track. */
+        #banner-text {
+            opacity: 0.78;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+        }
         @keyframes pulseGlow {
             0%, 100% { transform: scale(1); filter: brightness(1); }
             50% { transform: scale(1.04); filter: brightness(1.2); }
@@ -2655,9 +2660,9 @@
             const bannerText = document.getElementById('banner-text');
             if (!banner || !bannerText) return;
             bannerText.innerText = text;
-            bannerText.className = `text-3xl sm:text-6xl font-extrabold text-glow ${colorClass}`;
+            bannerText.className = `text-xl sm:text-3xl font-bold text-glow ${colorClass}`;
             banner.style.opacity = '1';
-            banner.style.transform = 'translate(-50%, -50%) scale(1.1)';
+            banner.style.transform = 'translate(-50%, -50%) scale(1)';
             setTimeout(() => {
                 banner.style.opacity = '0';
                 banner.style.transform = 'translate(-50%, -50%) scale(0.5)';
