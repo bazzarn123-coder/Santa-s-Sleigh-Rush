@@ -382,13 +382,9 @@
                     <div class="flex justify-between gap-3"><div><div class="font-extrabold text-rose-200">🛡️ Reinforced Hull</div><p class="text-xs text-slate-300">Start your next run with 2 extra sleigh shield charges.</p></div><div class="text-right text-xs text-rose-200"><div id="hull-level">NEXT RUN</div></div></div>
                     <button id="buy-hull" type="button" class="mt-3 w-full rounded-xl bg-rose-600 hover:bg-rose-500 py-2.5 font-bold cursor-pointer">Buy upgrade</button>
                 </div>
-                <div class="rounded-2xl bg-slate-900/70 border border-amber-300/20 p-4">
-                    <div class="flex justify-between gap-3"><div><div class="font-extrabold text-amber-200">✨ Golden Coin Sack</div><p class="text-xs text-slate-300">Collecting a star coin gives you +1 bonus coin.</p></div><div class="text-right text-xs text-amber-200"><div id="sack-level">NEXT RUN</div></div></div>
-                    <button id="buy-sack" type="button" class="mt-3 w-full rounded-xl bg-amber-600 hover:bg-amber-500 py-2.5 font-bold cursor-pointer">Buy upgrade</button>
                 </div>
-            </div>
             <div class="border-t border-white/15 pt-4 space-y-3">
-                <div class="text-center"><h3 class="text-xl font-extrabold text-fuchsia-200">🎨 Collection &amp; Customisation</h3><p class="text-xs text-slate-300">Unlock new looks with coins, then equip your favourites.</p><p class="text-xs text-amber-200 mt-1">Lifetime presents: <span id="lifetime-presents">0</span> · Next reward: <span id="next-milestone">100</span></p></div>
+                <div class="text-center"><h3 class="text-xl font-extrabold text-fuchsia-200">🎨 Collection &amp; Customisation</h3><p class="text-xs text-slate-300">Unlock new looks with coins, then equip your favourites.</p><p class="text-xs text-amber-200 mt-1">Lifetime presents: <span id="lifetime-presents">0</span> · Next milestone: <span id="next-milestone">100</span></p></div>
                 <div><h4 class="font-extrabold text-cyan-200 mb-2">🛷 Sleigh Designs</h4><div id="sleigh-cosmetics" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
                 <div><h4 class="font-extrabold text-amber-200 mb-2">🦌 Reindeer Teams</h4><div id="reindeer-cosmetics" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
                 <div><h4 class="font-extrabold text-fuchsia-200 mb-2">✨ Magical Trails</h4><div id="trail-cosmetics" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
@@ -628,7 +624,7 @@
         let score = 0;
         let highScore = 0;
         let coins = 0;
-        const upgrades = { magnet: 0, hull: 0, sack: 0 }; // Temporary effect flags for the current run only.
+        const upgrades = { magnet: 0, hull: 0 }; // Temporary effect flags for the current run only.
         let queuedPowerupKey = null;
         // One shop power-up purchase is allowed for each attempt. A purchase made
         // between attempts is reserved for the next run; dying opens a fresh allowance.
@@ -2128,7 +2124,6 @@
             bindAction(document.getElementById('close-shop-btn'), closeShop);
             bindAction(document.getElementById('buy-magnet'), () => buyUpgrade('magnet'));
             bindAction(document.getElementById('buy-hull'), () => buyUpgrade('hull'));
-            bindAction(document.getElementById('buy-sack'), () => buyUpgrade('sack'));
             bindAction(document.getElementById('resume-btn'), togglePause);
             bindAction(document.getElementById('restart-from-pause-btn'), restartGame);
             bindAction(document.getElementById('restart-btn'), restartGame);
@@ -2309,7 +2304,6 @@
             const items = [
                 { key: 'magnet', cost: 25, label: '🧲 Buy Magnet Boost', detail: 'Magnet boost selected for your next run' },
                 { key: 'hull', cost: 40, label: '🛡️ Buy Reinforced Hull', detail: 'Two extra shield charges selected for your next run' },
-                { key: 'sack', cost: 35, label: '✨ Buy Golden Coin Sack', detail: 'Bonus coins from star coins selected for your next run' }
             ];
             const slotsEl = document.getElementById('powerup-slots');
             if (slotsEl) slotsEl.textContent = queuedPowerupKey
@@ -2352,7 +2346,7 @@
         }
 
         function buyUpgrade(key) {
-            const costs = { magnet: 25, hull: 40, sack: 35 };
+            const costs = { magnet: 25, hull: 40 };
             const message = document.getElementById('shop-message');
             if (!Object.prototype.hasOwnProperty.call(costs, key)) return;
             if (queuedPowerupKey || powerupPurchaseUsedThisRun) {
@@ -2507,8 +2501,6 @@
 
             latestCompletedLevel = Math.max(latestCompletedLevel, selectedLevel);
             mapTravelTargetLevel = Math.min(TOTAL_LEVELS, selectedLevel + 1);
-            const bonusCoins = selectedLevel * 25;
-            coins += bonusCoins;
             if (selectedLevel < TOTAL_LEVELS && unlockedLevel < selectedLevel + 1) {
                 unlockedLevel = selectedLevel + 1;
             }
@@ -2523,7 +2515,7 @@
             document.getElementById('end-title').className = 'text-3xl sm:text-4xl font-extrabold text-emerald-300 text-glow mb-1';
             document.getElementById('end-subtitle').textContent = isFinalLevel
                 ? 'You’ve completed all 20 levels! Now try the unlimited Endless Run.'
-                : `You reached the Star Tree and earned +${bonusCoins} bonus coins! Returning to the level map…`;
+                : 'You reached the Star Tree! Returning to the level map…';
             document.getElementById('final-score').innerText = String(score);
             document.getElementById('final-highscore').innerText = String(highScore);
 
@@ -2822,8 +2814,6 @@
 
                         totalPresentsCollected++;
                         lifetimePresents++;
-                        const milestoneRewards = { 100: 60, 250: 120, 500: 220, 1000: 400, 2000: 750 };
-                        if (milestoneRewards[lifetimePresents]) coins += milestoneRewards[lifetimePresents];
                         saveProgress();
 
                         if (gameMode === 'levels') {
@@ -2867,7 +2857,7 @@
                         scene.remove(coin);
                         coinPickups.splice(i, 1);
                         score += 15 * combo;
-                        coins += 3 + upgrades.sack;
+                        coins += 1;
                         saveProgress();
                         soundManager.playChime();
                         updateHUD();
